@@ -41,7 +41,7 @@ trait BearerTokenProcessor
         return str_replace(['Bearer', ':', ' '], '', $authorization);
     }
 
-    public function isTokenValid(string $bearerToken): string
+    public function isTokenValid(string $bearerToken): bool
     {
         if (!BearerToken::query()->where('token', '=', $bearerToken)->count()) {
             return false;
